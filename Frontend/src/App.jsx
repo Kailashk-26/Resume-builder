@@ -1,10 +1,23 @@
 import React from 'react'
+import { Route, Routes } from 'react-router-dom'
+import Home from './pages/Home'
+import Dashboard from './pages/dashboard'
+import Layout from './pages/Layout'
+import Preview from './pages/Preview'
+import Resbuilder from './pages/Resbuilder'
 
 const App = () => {
   return (
-    <div>
-      
-    </div>
+    <>
+      <Routes>
+        <Route path='/' element={<Home/>}/>
+        <Route path='app' element={<Layout/>}>
+          <Route index element={<Dashboard/>}/>
+          <Route path='builder/:resumeId' element={<Resbuilder/>}/>
+        </Route>
+        <Route path='view/:resumeId' element={<Preview/>}/>
+      </Routes>
+    </>
   )
 }
 
