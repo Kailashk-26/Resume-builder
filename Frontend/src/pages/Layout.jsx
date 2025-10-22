@@ -1,9 +1,13 @@
 import React from 'react'
+import { Outlet } from 'react-router-dom'
 
 const Layout = () => {
   return (
     <div>
-      Layout
+      <h1>Layout</h1>
+      <div>
+        <Outlet/>
+      </div>
     </div>
   )
 }
