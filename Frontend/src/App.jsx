@@ -5,6 +5,7 @@ import Dashboard from './pages/dashboard'
 import Layout from './pages/Layout'
 import Preview from './pages/Preview'
 import Resbuilder from './pages/Resbuilder'
+import Login from './pages/Login'
 
 const App = () => {
   return (
@@ -16,6 +17,7 @@ const App = () => {
           <Route path='builder/:resumeId' element={<Resbuilder/>}/>
         </Route>
         <Route path='view/:resumeId' element={<Preview/>}/>
+        <Route path='login' element={<Login/>}/>
       </Routes>
     </>
   )
