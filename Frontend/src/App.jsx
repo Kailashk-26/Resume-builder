@@ -6,6 +6,7 @@ import Layout from './pages/Layout'
 import Preview from './pages/Preview'
 import Resbuilder from './pages/Resbuilder'
 import Login from './pages/Login'
+import DevLogin from './pages/DevLogin'
 
 const App = () => {
   return (
@@ -18,6 +19,7 @@ const App = () => {
         </Route>
         <Route path='view/:resumeId' element={<Preview/>}/>
         <Route path='login' element={<Login/>}/>
+        <Route path='devlogin' element={<DevLogin/>}/>
       </Routes>
     </>
   )

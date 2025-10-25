@@ -34,7 +34,11 @@ const Templates = () => {
 
   return (
     <div className='bg-gradient-to-b from-black to-white'>
-      <h1 className='text-2xl md:text-3xl p-2 ml-4 mb-4 w-40 text-white'>Templates</h1>
+      <div className='flex flex-col items-end ml-2 md:ml-4 p-2 w-40 gap-1'>
+        <h1 className='text-2xl md:text-3xl text-white'>Templates</h1>
+        <div className='w-20 h-1 bg-indigo-600 rounded-xl'></div>
+      </div>
+      
       
       {/* Desktop View */}
       <div className="hidden md:block relative">

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const Hero = () => {
@@ -23,7 +23,7 @@ const Hero = () => {
                 Edit Resume
             </button>
             <button onClick={()=>navigate('/app')} className="border border-slate-400 active:scale-95 hover:bg-white/10 transition rounded-lg px-8 h-11">
-                Upload Resume
+                Dev Login
             </button>
         </div>
         </section>
