@@ -1,3 +1,4 @@
+import { Code2Icon } from 'lucide-react'
 import React, { useState } from 'react'
 
 const DevLogin = () => {
@@ -21,8 +22,8 @@ const DevLogin = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-950">
       <div className="flex flex-col justify-center w-full max-w-80 rounded-xl px-6 py-8 border border-slate-700 bg-slate-900 text-white text-sm">
-        <h2 className="text-2xl font-semibold"><span className='text-indigo-400 '>Devloper </span>Sign In</h2>
-        <p className="text-slate-300 mt-1">Login to your account</p>
+        <h2 className="text-2xl font-semibold flex gap-2"><span className='text-indigo-400 '><Code2Icon/></span>Sign In</h2>
+        <p className="text-slate-300 mt-1">Devloper SignIn</p>
         <form className="mt-8" onSubmit={handleSubmit}>
           <label htmlFor="email" className="block mb-1 font-medium text-slate-300">Email address</label>
           <input 
