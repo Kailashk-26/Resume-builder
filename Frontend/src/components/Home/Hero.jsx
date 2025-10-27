@@ -22,7 +22,7 @@ const Hero = () => {
             <button onClick={()=>navigate('/app')} className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white active:scale-95 rounded-lg px-7 h-11">
                 Edit Resume
             </button>
-            <button onClick={()=>navigate('/app')} className="border border-slate-400 active:scale-95 hover:bg-white/10 transition rounded-lg px-8 h-11">
+            <button onClick={()=>navigate('/devlogin')} className="border border-slate-400 active:scale-95 hover:bg-white/10 transition rounded-lg px-8 h-11">
                 Dev Login
             </button>
         </div>
