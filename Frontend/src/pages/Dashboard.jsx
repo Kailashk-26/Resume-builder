@@ -58,7 +58,7 @@ const Dashboard = () => {
             <p className='text-sm group-hover:text-indigo-600 transition-all duration-300'>Upload Resume</p>
           </button>
         </div>
-        <hr className='border-slate-400 my-6 w-full sm:w-[305px]'/>
+        <hr className='border-slate-400 my-6 w-full '/>
         <div className='grid grid-cols-2 sm:flex flex-wrap gap-4'>
           {allResumes.map((resume,index)=>{
             const baseColor=colors[index % colors.length]

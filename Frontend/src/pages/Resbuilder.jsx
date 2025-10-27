@@ -1,9 +1,79 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { dummyResumeData } from '../assets/assets'
+import { Briefcase, ChevronLeft, ChevronRight, FileText, FolderIcon, GraduationCap, Sparkles, StepBack, User } from 'lucide-react'
 
 const Resbuilder = () => {
+  const {resumeId}=useParams()
+  const [resumeData,setResumeData]=useState({
+    _id:'',
+    title:'',
+    professional:{},
+    professional_summary:'',
+    experience:[],
+    education:[],
+    project:[],
+    skills:[],
+    template:'classic',
+    accent_color:'#3B82F6',
+    public:false
+  })
+  const loadExistingResume=async()=>{
+    const resume=dummyResumeData.find(resume=>resume._id=resumeId)
+    if (resume){
+      setResumeData(resume)
+      document.title=resume.title
+    }
+  }
+  const [activeSectionIndex,setActiveSectionsIndex]=useState(0)
+  const [removeBackground,setRemoveBackground]=useState(false)
+  const sections=[
+    {id:'personal',name:'Personal info',icon: User},
+    {id:'summary',name:'Summary',icon: FileText},
+    {id:'experience',name:'Experience',icon: Briefcase},
+    {id:'education',name:'Education',icon: GraduationCap},
+    {id:'project',name:'Projects',icon: FolderIcon},
+    {id:'skills',name:'Skills',icon: Sparkles},
+  ]
+  const activeSection=sections[activeSectionIndex]
+  useEffect(()=>{
+    loadExistingResume()
+  })
   return (
     <div>
-      Resbuilder
+      <div className='max-w-7xl mx-auto px-4 py-6'>
+        <Link to={'/app'} className='inline-flex gap-2 items-center text-slate-600 hover:texslate700 transition-all'><StepBack className='size-4'/>Dashboard</Link>
+      </div>
+      <div className='max-w-7xl mx-auto px-4 pb-8'>
+        <div className='grid lg:grid-cols-12 gap-8'>
+         {/* Form */}
+         <div className='relative lg:col-span-5 roundelg overflow-hidden'>
+          <div className='bg-white rounded-lg shadow-sm border border-gray-200 p-6 pt-1'>
+            {/* Progress bar */}
+            <hr className='absolute top-0 left-0 right-0 border-2 border-gray-200'/>
+            <hr className='absolute top-0 left-0 h-1 bg-gradient-to-r from-indigo-500 to-indigo-600 border-none transition-all duration-200' style={{width:`${activeSectionIndex*100/(sections.length-1)}`}}/>
+            <div className='flex justify-between items-center mb-6 border-b border-gray-300 py-1'>
+              <div></div>
+              <div className='flex items-center'>
+                {activeSectionIndex!==0 && (
+                  <button onClick={()=>setActiveSectionsIndex((prev)=>Math.max(prev-1,0))} className='flex items-center gap-1 p-3 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 transition-all
+                  ' disabled={activeSectionIndex===0}>
+                    <ChevronLeft className='size-4'/> Previous
+                  </button>
+                )}
+                <button onClick={()=>setActiveSectionsIndex((prev)=>Math.min(prev+1,sections.length-1))} className={`flex items-center gap-1 p-3 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 transition-all ${activeSectionIndex==sections.length-1 && 'opacity-50'}`}
+                   disabled={activeSectionIndex===sections.length-1}>
+                    Next <ChevronRight className='size-4'/> 
+                  </button>
+              </div>
+            </div>
+
+          </div>
+         </div>
+         {/* Resume Preview*/}
+         <div></div>
+        </div>
+      </div>
     </div>
   )
 }
