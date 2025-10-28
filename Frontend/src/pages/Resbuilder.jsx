@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { dummyResumeData } from '../assets/assets'
 import { Briefcase, ChevronLeft, ChevronRight, FileText, FolderIcon, GraduationCap, Sparkles, StepBack, User } from 'lucide-react'
+import PersonalInfo from '../components/PersonalInfo'
 
 const Resbuilder = () => {
   const {resumeId}=useParams()
   const [resumeData,setResumeData]=useState({
     _id:'',
     title:'',
-    professional:{},
+    personal_info:{},
     professional_summary:'',
     experience:[],
     education:[],
@@ -19,7 +20,7 @@ const Resbuilder = () => {
     public:false
   })
   const loadExistingResume=async()=>{
-    const resume=dummyResumeData.find(resume=>resume._id=resumeId)
+    const resume=dummyResumeData.find(resume=>resume._id===resumeId)
     if (resume){
       setResumeData(resume)
       document.title=resume.title
@@ -38,7 +39,7 @@ const Resbuilder = () => {
   const activeSection=sections[activeSectionIndex]
   useEffect(()=>{
     loadExistingResume()
-  })
+  },[resumeId])
   return (
     <div>
       <div className='max-w-7xl mx-auto px-4 py-6'>
@@ -66,6 +67,12 @@ const Resbuilder = () => {
                     Next <ChevronRight className='size-4'/> 
                   </button>
               </div>
+            </div>
+
+            <div className='space-y-6'>
+                {activeSection.id==='personal' && (
+                  <PersonalInfo data={resumeData.personal_info} onChange={(data)=>setResumeData((prev)=>({...prev,personal_info:data}))} removeBackground={removeBackground} setRemoveBackground={setRemoveBackground}/>
+                )}
             </div>
 
           </div>
