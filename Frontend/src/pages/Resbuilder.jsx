@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { dummyResumeData } from '../assets/assets'
 import { Briefcase, ChevronLeft, ChevronRight, FileText, FolderIcon, GraduationCap, Sparkles, StepBack, User } from 'lucide-react'
 import PersonalInfo from '../components/PersonalInfo'
+import ResPreview from '../components/ResPreview'
 
 const Resbuilder = () => {
   const {resumeId}=useParams()
@@ -78,7 +79,12 @@ const Resbuilder = () => {
           </div>
          </div>
          {/* Resume Preview*/}
-         <div></div>
+         <div className='lg:col-span-7 max-lg:mt-6'>
+            <div>
+              {/* Buttons */}
+            </div>
+            <ResPreview data={resumeData} template={resumeData.template} accentColor={resumeData.accent_color}/>
+         </div>
         </div>
       </div>
     </div>
