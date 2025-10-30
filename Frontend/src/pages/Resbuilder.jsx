@@ -4,6 +4,8 @@ import { dummyResumeData } from '../assets/assets'
 import { Briefcase, ChevronLeft, ChevronRight, FileText, FolderIcon, GraduationCap, Sparkles, StepBack, User } from 'lucide-react'
 import PersonalInfo from '../components/PersonalInfo'
 import ResPreview from '../components/ResPreview'
+import TemplateSelector from '../components/TemplateSelector'
+import ColorPicker from '../components/ColorPicker'
 
 const Resbuilder = () => {
   const {resumeId}=useParams()
@@ -53,9 +55,12 @@ const Resbuilder = () => {
           <div className='bg-white rounded-lg shadow-sm border border-gray-200 p-6 pt-1'>
             {/* Progress bar */}
             <hr className='absolute top-0 left-0 right-0 border-2 border-gray-200'/>
-            <hr className='absolute top-0 left-0 h-1 bg-gradient-to-r from-indigo-500 to-indigo-600 border-none transition-all duration-200' style={{width:`${activeSectionIndex*100/(sections.length-1)}`}}/>
+            <hr className='absolute top-0 left-0 h-1 bg-gradient-to-r from-indigo-500 to-indigo-600 border-none transition-all duration-200' style={{width:`${activeSectionIndex/(sections.length-1)*100}%`}}/>
             <div className='flex justify-between items-center mb-6 border-b border-gray-300 py-1'>
-              <div></div>
+              <div className='flex items-center gap-2'>
+                <TemplateSelector selectedTemplate={resumeData.template} onChange={(template)=>setResumeData(prev=>({...prev,template}))}/>
+                <ColorPicker selectedColor={resumeData.accent_color} onChange={(color)=>setResumeData(prev=>({...prev, accent_color:color}))}/>
+              </div>
               <div className='flex items-center'>
                 {activeSectionIndex!==0 && (
                   <button onClick={()=>setActiveSectionsIndex((prev)=>Math.max(prev-1,0))} className='flex items-center gap-1 p-3 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 transition-all

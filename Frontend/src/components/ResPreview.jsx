@@ -19,19 +19,19 @@ const ResPreview = ({data,template,accentColor,classes=''}) => {
     }
   return (
     <div className='w-full bg-gray-100'>
-        <div id='resume-preview' className={"border border-gray-200 print:shadow-none print:border-none"+ classes}>
+        <div id='resume-preview' className={`border border-gray-200 print:shadow-none print:border-none" ${classes}`}>
             {renderTemplate()}
         </div>
-        <style jsx>
+        <style>
             {`
             @page{
-                size:letter;
+                size:A4;
                 margin:0;
             }
             @media print {
                 html,body{
-                    width:8.5in;
-                    height:11in;
+                    width:210mm;
+                    height:297mm;
                     overflow:hidden;
                 }
                 body *{
@@ -44,8 +44,8 @@ const ResPreview = ({data,template,accentColor,classes=''}) => {
                     position:absolute;
                     left:0;
                     top:0;
-                    width: 100%;
-                    height: auto;
+                    width: 210mm;
+                    height: 297mm;
                     margin:0;
                     padding:0;
                     box-shadow: none !important;
