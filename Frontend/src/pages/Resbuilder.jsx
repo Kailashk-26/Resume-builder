@@ -7,6 +7,7 @@ import ResPreview from '../components/ResPreview'
 import TemplateSelector from '../components/TemplateSelector'
 import ColorPicker from '../components/ColorPicker'
 import ProfessionalSum from '../components/ProfessionalSum'
+import Experience from '../components/Experience'
 
 const Resbuilder = () => {
   const {resumeId}=useParams()
@@ -82,6 +83,9 @@ const Resbuilder = () => {
                 )}
                 {activeSection.id==='summary' && (
                   <ProfessionalSum data={resumeData.professional_summary} onChange={(data)=>setResumeData(prev=>({...prev,professional_summary:data}))} setResumeData={setResumeData}/>
+                )}
+                {activeSection.id==='experience' &&(
+                  <Experience data={resumeData.experience} onChange={(data)=>setResumeData((prev=>({...prev,experience:data})))}/>
                 )}
             </div>
 
