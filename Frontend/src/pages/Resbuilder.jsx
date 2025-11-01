@@ -10,6 +10,7 @@ import ProfessionalSum from '../components/ProfessionalSum'
 import Experience from '../components/Experience'
 import Education from '../components/Education'
 import Projects from '../components/Projects'
+import Skills from '../components/Skills'
 
 const Resbuilder = () => {
   const {resumeId}=useParams()
@@ -94,6 +95,9 @@ const Resbuilder = () => {
                 )}
                 {activeSection.id==='project' &&(
                   <Projects data={resumeData.project} onChange={(data)=>setResumeData((prev=>({...prev,project:data})))}/>
+                )}
+                {activeSection.id==='skills' &&(
+                  <Skills data={resumeData.skills} onChange={(data)=>setResumeData((prev=>({...prev,skills:data})))}/>
                 )}
             </div>
 
