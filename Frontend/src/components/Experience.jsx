@@ -30,7 +30,7 @@ const Experience = ({data,onChange}) => {
                 <h3 className='flex items-center gap-2 text-lg font-semibold text-gray-900 '>Experience</h3>
                 <p className='text-sm text-gray-500'>Work Experience</p>
             </div>
-            <button onClick={addExp} className='flex items-center gap-2 px-3 py-1 text-sm bg-blue-100 text-blue-700 rounded hover:bg-blue-200 transition-colors disabled:opacity-50'>
+            <button onClick={addExp} className='flex items-center gap-2 px-3 py-1 text-sm bg-blue-100 text-blue-700 rounded hover:bg-blue -200 transition-colors disabled:opacity-50'>
                 <Plus className='size-4'/>
             </button>
         </div>

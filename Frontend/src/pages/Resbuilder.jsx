@@ -8,6 +8,8 @@ import TemplateSelector from '../components/TemplateSelector'
 import ColorPicker from '../components/ColorPicker'
 import ProfessionalSum from '../components/ProfessionalSum'
 import Experience from '../components/Experience'
+import Education from '../components/Education'
+import Projects from '../components/Projects'
 
 const Resbuilder = () => {
   const {resumeId}=useParams()
@@ -86,6 +88,12 @@ const Resbuilder = () => {
                 )}
                 {activeSection.id==='experience' &&(
                   <Experience data={resumeData.experience} onChange={(data)=>setResumeData((prev=>({...prev,experience:data})))}/>
+                )}
+                {activeSection.id==='education'&&(
+                  <Education data={resumeData.education} onChange={(data)=>setResumeData((prev=>({...prev,education:data})))}/>
+                )}
+                {activeSection.id==='project' &&(
+                  <Projects data={resumeData.project} onChange={(data)=>setResumeData((prev=>({...prev,project:data})))}/>
                 )}
             </div>
 
