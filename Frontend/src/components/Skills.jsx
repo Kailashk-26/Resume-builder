@@ -15,7 +15,7 @@ const Skills = ({data,onChange}) => {
     }
     const handleKeys=(e)=>{
         if(e.key==='Enter'){
-            e.perventDefault();
+            e.preventDefault();
             addSkill()
         }
     }
@@ -26,8 +26,8 @@ const Skills = ({data,onChange}) => {
             <p className='text-sm text-gray-500'>Add your tech and soft skills</p>
         </div>
         <div className='flex gap-2'>
-            <input type='text' placeholder='Skill (ex: Python, Java..)' className='flex px-3 py-2 text-sm' onChange={(e)=>setNewSkill(e.target.value)} value={newSkill} onKeyDown={handleKeys}/>
-            <button onClick={addSkill} disabled={!newSkill.trim()} className='flex items-center gap-2 px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:cursor-not-allowed disabled:bg-blue-200'>
+            <input type='text' placeholder='Skill (ex: Python, Java..)' className='flex px-3 py-2 text-sm w-full' onChange={(e)=>setNewSkill(e.target.value)} value={newSkill} onKeyDown={handleKeys}/>
+            <button onClick={addSkill} disabled={!newSkill.trim()} className='px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:cursor-not-allowed disabled:bg-blue-200'>
                 <Plus className='size-4'/>
             </button>
         </div>

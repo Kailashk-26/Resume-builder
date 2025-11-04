@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { dummyResumeData } from '../assets/assets'
-import { Briefcase, ChevronLeft, ChevronRight, FileText, FolderIcon, GraduationCap, Sparkles, StepBack, User } from 'lucide-react'
+import { Briefcase, ChevronLeft, ChevronRight, EyeIcon, EyeOff, EyeOffIcon, FileText, FolderIcon, GraduationCap, Share, Sparkles, StepBack, User } from 'lucide-react'
 import PersonalInfo from '../components/PersonalInfo'
 import ResPreview from '../components/ResPreview'
 import TemplateSelector from '../components/TemplateSelector'
@@ -57,7 +57,7 @@ const Resbuilder = () => {
         <div className='grid lg:grid-cols-12 gap-8'>
          {/* Form */}
          <div className='relative lg:col-span-5 roundelg overflow-hidden'>
-          <div className='bg-white rounded-lg shadow-sm border border-gray-200 p-6 pt-1'>
+          <div className='bg-white rounded-lg shadow-sm border border-gray-200 p-6 pt-1 mb-3'>
             {/* Progress bar */}
             <hr className='absolute top-0 left-0 right-0 border-2 border-gray-200'/>
             <hr className='absolute top-0 left-0 h-1 bg-gradient-to-r from-indigo-500 to-indigo-600 border-none transition-all duration-200' style={{width:`${activeSectionIndex/(sections.length-1)*100}%`}}/>
@@ -100,13 +100,23 @@ const Resbuilder = () => {
                   <Skills data={resumeData.skills} onChange={(data)=>setResumeData((prev=>({...prev,skills:data})))}/>
                 )}
             </div>
-
+            <button className='bg-gradient-to-br px-3 py-1 text-sm from-blue-100 to-blue-300 ring hover:ring-indigo-400 text-blue-600 rounded hover:bg-blue-200 transition-colors mt-6'>
+              Save Changes
+            </button>
           </div>
          </div>
          {/* Resume Preview*/}
          <div className='lg:col-span-7 max-lg:mt-6'>
-            <div>
-              {/* Buttons */}
+            <div className='relative w-full'>
+              <div className='absolute bottom-3 left-0 right-0 flex items-center justify-end gap-2 '>
+                {resumeData.public && (
+                  <button className='px-3 py-3 bg-indigo-400 rounded text-xs'><Share className='size-4'/></button>
+                )}
+                <button onClick={()=>setResumeData((prev=>({...prev,public:!prev.public})))} className='px-3 py-3 bg-indigo-400 rounded text-xs flex items-center gap-1'>
+                  {resumeData.public?<EyeIcon className='size-4'/>:<EyeOff className='size-4'/>}
+                  {resumeData.public? 'Public':'Private'}
+                </button>
+              </div>
             </div>
             <ResPreview data={resumeData} template={resumeData.template} accentColor={resumeData.accent_color}/>
          </div>
