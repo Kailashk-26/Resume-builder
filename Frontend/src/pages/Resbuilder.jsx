@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { dummyResumeData } from '../assets/assets'
-import { Briefcase, ChevronLeft, ChevronRight, EyeIcon, EyeOff, EyeOffIcon, FileText, FolderIcon, GraduationCap, Share, Sparkles, StepBack, User } from 'lucide-react'
+import { Briefcase, ChevronLeft, ChevronRight, DownloadIcon, EyeIcon, EyeOff, FileText, FolderIcon, GraduationCap, Link2Icon, Sparkles, StepBack, User } from 'lucide-react'
 import PersonalInfo from '../components/PersonalInfo'
 import ResPreview from '../components/ResPreview'
 import TemplateSelector from '../components/TemplateSelector'
@@ -48,6 +48,23 @@ const Resbuilder = () => {
   useEffect(()=>{
     loadExistingResume()
   },[resumeId])
+
+  const handleShare=()=>{
+    const frontendUrl=window.location.href.split('/app')[0]
+    const resumeUrl=frontendUrl+'/view/'+resumeId
+    if(navigator.share){
+      navigator.share({
+        url:resumeUrl,text:'My Resume',
+      })
+    }
+    else{
+      alert('Share not supported in this browser. Copy this link: '+resumeUrl)
+    }
+  }
+
+  const downloadResume=()=>{
+    window.print()
+  }
   return (
     <div>
       <div className='max-w-7xl mx-auto px-4 py-6'>
@@ -110,11 +127,14 @@ const Resbuilder = () => {
             <div className='relative w-full'>
               <div className='absolute bottom-3 left-0 right-0 flex items-center justify-end gap-2 '>
                 {resumeData.public && (
-                  <button className='px-3 py-3 bg-indigo-400 rounded text-xs'><Share className='size-4'/></button>
+                  <button onClick={()=>handleShare()} className='px-3 py-3 bg-indigo-400 rounded text-xs'><Link2Icon className='size-4'/></button>
                 )}
                 <button onClick={()=>setResumeData((prev=>({...prev,public:!prev.public})))} className='px-3 py-3 bg-indigo-400 rounded text-xs flex items-center gap-1'>
                   {resumeData.public?<EyeIcon className='size-4'/>:<EyeOff className='size-4'/>}
                   {resumeData.public? 'Public':'Private'}
+                </button>
+                <button onClick={()=>downloadResume()} className='px-3 py-3 text-xs bg-gradient-to-br from-indigo-100 to-indigo-300 text-indigo-600 rounded-lg ring-indigo-400 hover:ring transition-colors'>
+                  <DownloadIcon className='size-4'/>
                 </button>
               </div>
             </div>
