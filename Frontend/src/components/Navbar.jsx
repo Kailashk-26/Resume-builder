@@ -1,13 +1,22 @@
 import {Link, useNavigate} from 'react-router-dom'
-import React from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { logout } from '../app/features/authSlice'
+import toast from 'react-hot-toast'
 
 const Navbar = () => {
-    const user={name:'john doe'}
+    const {user} = useSelector(state=>state.auth)
     const navigate=useNavigate()
+    const dispatch=useDispatch()
 
-    const logoutUser=()=>{
-        //logout function
+    const logoutUser=async(e)=>{
+      e.preventDefault()
+      try{
+        dispatch(logout());
+        toast.success('Logout successful')
         navigate('/')
+      }catch{
+        toast.error('Logout failed')
+      }
     }
   return (
     <div className='shadow bg-white'>
