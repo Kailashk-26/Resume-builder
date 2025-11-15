@@ -19,7 +19,7 @@ const Hero = () => {
             Use this to edit and build resume as per the job description using AI
         </p>
         <div className="flex items-center gap-4 mt-8">
-            <button onClick={()=>navigate('/app')} className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white active:scale-95 rounded-lg px-7 h-11">
+            <button onClick={()=>navigate('/app/?state=login')} className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white active:scale-95 rounded-lg px-7 h-11">
                 Edit Resume
             </button>
             <button onClick={()=>navigate('/devlogin')} className="border border-slate-400 active:scale-95 hover:bg-white/10 transition rounded-lg px-8 h-11">

@@ -1,11 +1,17 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import {Lock, Mail, User2Icon} from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
 
 const Login = () => {
 
-    const query =new URLSearchParams(window.location.search)
-    const urlState =query.get('state')
-    const [state, setState] = React.useState(urlState || "login")
+    const [searchParams, setSearchParams] = useSearchParams() 
+    const urlState = searchParams.get('state')
+    const [state, setState] = useState(urlState || "login")
+
+    useEffect(() => {
+      const s = searchParams.get('state') || 'login'
+      setState(s)
+    }, [searchParams])
 
     const [formData, setFormData] = React.useState({
         name: '',
@@ -14,7 +20,7 @@ const Login = () => {
     })
 
     const handleSubmit = async (e) => {
-        e.preventDefault()
+    e.preventDefault()
 
     }
 
@@ -47,7 +53,15 @@ const Login = () => {
           <button type="submit" className="mt-2 w-full h-11 rounded-full text-white bg-indigo-600 hover:opacity-90 transition-opacity">
               {state === "login" ? "Login" : "Sign up"}
           </button>
-          <p onClick={() => setState(prev => prev === "login" ? "register" : "login")} className="text-gray-500 text-sm mt-3 mb-11">{state === "login" ? "Don't have an account?" : "Already have an account?"} <a href="#" className="text-indigo-500 hover:underline">click here</a></p>
+          <p onClick={() => {
+               const next = state === "login" ? "register" : "login"
+               setState(next)                
+               setSearchParams({ state: next })
+             }}
+             className="text-gray-500 text-sm mt-3 mb-11">
+            {state === "login" ? "Don't have an account?" : "Already have an account?"}
+            <span className="text-indigo-500 hover:underline cursor-pointer">click here</span>
+          </p>
       </form>
     </div>
       
