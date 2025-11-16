@@ -1,37 +1,79 @@
-import { FilePenLineIcon, PencilIcon, Plus, PlusIcon, TrashIcon, Upload, UploadIcon, XIcon } from 'lucide-react'
-import React, { useEffect, useState } from 'react'
-import { dummyResumeData } from '../assets/assets'
+import { FilePenLineIcon, LoaderCircleIcon, PencilIcon, Plus, PlusIcon, TrashIcon, Upload, UploadIcon, XIcon } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import toast from 'react-hot-toast';
+import api from '../configs/api';
+import pdfToText from 'react-pdftotext'
 
 const Dashboard = () => {
+  const {token}=useSelector(state=>state.auth)
   const [allResumes,setAllResumes]=useState([]);
   const [showCreateResume,setShowCreateResume]=useState(false);
   const [showUploadResume,setShowUploadResume]=useState(false);
   const [title,setTitle]=useState('');
   const [resume,setResume]=useState(null);
   const [editResumeId,setEditResumeId]=useState(null);
+  const [isLoading,setIsLoading]=useState(false);
   const navigate=useNavigate()
 
-  const loadAllResumes=()=>{
-    setAllResumes(dummyResumeData)
+  const loadAllResumes=async()=>{
+    try{
+      const {data}=await api.get('/api/users/resumes',{headers:{Authorization:token}});
+      setAllResumes(data.resumes)
+    }catch(err){
+      toast.error(err?.response?.data?.message||err.message)  
+    }
   }
   const createResume=async(e)=>{
     e.preventDefault()
-    setShowCreateResume(false)
-    navigate(`/app/builder/res123`)
+    try{
+      const {data}=await api.post('/api/resumes/create',{title},{headers:{Authorization:token}})
+      setAllResumes([...allResumes,data.resume])
+      setTitle("")
+      setShowCreateResume(false)
+      toast.success(data.message)
+      navigate(`/app/builder/${data.resume._id}`)
+    }catch(err){
+      toast.error(err?.response?.data?.message||err.message)
+    }
   }
   const uploadResume=async(e)=>{
     e.preventDefault()
-    setShowUploadResume(false)
-    navigate(`/app/builder/res123`)
+    setIsLoading(true)
+    try{
+      const resumeText=await pdfToText(resume)
+      const {data}=await api.post('/api/ai/upload-resume',{resumeText,title},{headers:{Authorization:token}})
+      setTitle('')
+      setResume(null)
+      setShowUploadResume(false)
+      navigate(`/app/builder/${data.resumeId}`)
+    }catch(err){
+      toast.error(err?.response?.data?.message||err.message)
+    }
   }
   const editTitle=async(e)=>{
-    e.preventDefault()
+    try{
+      e.preventDefault()
+      const {data}=await api.put('/api/resumes/update',{resumeId:editResumeId,resumeData:{title}},{headers:{Authorization:token}})
+      setAllResumes(allResumes.map(resume=>resume._id===editResumeId?{...resume,title}:resume))
+      setTitle('')
+      setEditResumeId('')
+      toast.success(data.message)
+    }catch(err){
+      toast.error(err?.response?.data?.message||err.message)
+    }
   }
   const deleteTitle=async(resumeId)=>{
-    const confirm=window.confirm('are you sure you want to delete it')
-    if (confirm) {
-      setAllResumes(prev=>prev.filter(resume=>resume._id!==resumeId))
+    try{
+      const confirm=window.confirm('are you sure you want to delete it')
+      if (confirm) {
+        const {data}=await api.delete(`/api/resumes/del/${resumeId}`,{headers:{Authorization:token}})
+        setAllResumes(allResumes.filter(resume=>resume._id!==resumeId))
+        toast.success(data.message)
+      }
+    }catch(err){
+      toast.error(err?.response?.data?.message||err.message)
     }
   }
   useEffect(()=>{
@@ -76,7 +118,7 @@ const Dashboard = () => {
           })}
         </div>
         {showCreateResume && (
-          <form onSubmit={createResume} onClick={()=>setShowCreateResume(false)} className='fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-5 flex items-center justify-center'>
+          <form onSubmit={createResume} className='fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-5 flex items-center justify-center'>
             <div onClick={e=>e.stopPropagation()} className='relative bg-slate-50 border shadow-md rounded-lg w-full max-w-sm p-6'>
               <h2 className='text-xl font-bold mb-4'>Create a Resume</h2>
               <input onChange={(e)=>setTitle(e.target.value)} value={title} type='text' placeholder='Resume title' className='w-full px-4 py-2 mb-2 border-indigo-600 focus:ring-indigo-600 transition-colors' required/>
@@ -106,7 +148,10 @@ const Dashboard = () => {
                 </label>
                 <input type='file' id='resume-input' accept='.pdf' hidden required onChange={(e)=>setResume(e.target.files[0])}/>
               </div>
-              <button className='w-full py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition-colors'>Upload Resume</button>
+              <button disabled={isLoading} className='w-full py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition-colors flex items-center gap-2 justify-center'>
+              {isLoading && <LoaderCircleIcon className='animate-spin size-4 text-white'/>}
+              {isLoading ? 'Uploading...' : 'Upload Resume'}
+              </button>
               <XIcon className='absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer transition-colors' onClick={()=>{setShowUploadResume(false); setTitle('')}}/>
             </div>
           </form>
