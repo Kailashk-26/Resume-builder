@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { dummyResumeData } from '../assets/assets'
 import { Briefcase, ChevronLeft, ChevronRight, DownloadIcon, EyeIcon, EyeOff, FileText, FolderIcon, GraduationCap, Link2Icon, Sparkles, StepBack, User } from 'lucide-react'
 import PersonalInfo from '../components/PersonalInfo'
 import ResPreview from '../components/ResPreview'
@@ -11,8 +10,12 @@ import Experience from '../components/Experience'
 import Education from '../components/Education'
 import Projects from '../components/Projects'
 import Skills from '../components/Skills'
+import api from '../configs/api'
+import { useSelector } from 'react-redux'
+import toast from 'react-hot-toast'
 
 const Resbuilder = () => {
+  const {token}=useSelector(state=>state.auth)
   const {resumeId}=useParams()
   const [resumeData,setResumeData]=useState({
     _id:'',
@@ -28,10 +31,13 @@ const Resbuilder = () => {
     public:false
   })
   const loadExistingResume=async()=>{
-    const resume=dummyResumeData.find(resume=>resume._id===resumeId)
-    if (resume){
-      setResumeData(resume)
-      document.title=resume.title
+    try{
+      const {data}=await api.get(`/api/resumes/get/${resumeId}`,{headers:{Authorization:token}})
+      setResumeData(data.resume)
+      document.title=data.resume.title
+      toast.success(data.message)
+    }catch(err){
+      toast.error(err?.response?.data?.message||err.message)
     }
   }
   const [activeSectionIndex,setActiveSectionsIndex]=useState(0)
@@ -59,6 +65,40 @@ const Resbuilder = () => {
     }
     else{
       alert('Share not supported in this browser. Copy this link: '+resumeUrl)
+    }
+  }
+  const changeResumeVisibility=async()=>{
+    try{
+      const formData=new FormData()
+      formData.append("resumeId",resumeId)
+      formData.append("resumeData",JSON.stringify({public:!resumeData.public}))
+
+      const {data}=await api.put('/api/resumes/update',formData,{headers:{Authorization:token}})
+      setResumeData({...resumeData,public:!resumeData.public})
+      toast.success(data.message)
+    }catch(err){
+            toast.error(err?.response?.data?.message||err.message)
+    }
+  }
+
+  const saveResume=async()=>{
+    try{
+      let updatedResumeData=structuredClone(resumeData);
+      if(typeof resumeData.personal_info.image==='object'){
+        delete updatedResumeData.personal_info.image
+      }
+
+      const formData=new FormData();
+      formData.append('resumeId',resumeId);
+      formData.append('resumeData',JSON.stringify(updatedResumeData))
+      removeBackground && formData.append("removeBackground","yes");
+      typeof resumeData.personal_info.image==='object' && formData.append('image',resumeData.personal_info.image)
+
+      const {data}=await api.put('/api/resumes/update',formData,{headers:{Authorization:token}})
+      setResumeData(data.resume)
+      toast.success(data.message)
+    }catch(err){
+      toast.error(err?.response?.data?.message||err.message)
     }
   }
 
@@ -117,7 +157,7 @@ const Resbuilder = () => {
                   <Skills data={resumeData.skills} onChange={(data)=>setResumeData((prev=>({...prev,skills:data})))}/>
                 )}
             </div>
-            <button className='bg-gradient-to-br px-3 py-1 text-sm from-blue-100 to-blue-300 ring hover:ring-indigo-400 text-blue-600 rounded hover:bg-blue-200 transition-colors mt-6'>
+            <button onClick={()=>{toast.promise(saveResume,{loading:'Saving'})}} className='bg-gradient-to-br px-3 py-1 text-sm from-blue-100 to-blue-300 ring hover:ring-indigo-400 text-blue-600 rounded hover:bg-blue-200 transition-colors mt-6'>
               Save Changes
             </button>
           </div>
@@ -129,7 +169,7 @@ const Resbuilder = () => {
                 {resumeData.public && (
                   <button onClick={()=>handleShare()} className='px-3 py-3 bg-indigo-400 rounded text-xs'><Link2Icon className='size-4'/></button>
                 )}
-                <button onClick={()=>setResumeData((prev=>({...prev,public:!prev.public})))} className='px-3 py-3 bg-indigo-400 rounded text-xs flex items-center gap-1'>
+                <button onClick={()=>changeResumeVisibility()} className='px-3 py-3 bg-indigo-400 rounded text-xs flex items-center gap-1'>
                   {resumeData.public?<EyeIcon className='size-4'/>:<EyeOff className='size-4'/>}
                   {resumeData.public? 'Public':'Private'}
                 </button>
