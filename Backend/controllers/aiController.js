@@ -5,7 +5,7 @@ import Resume from "../models/resume.js";
 export const enhanceProfSum= async(req,res)=>{
     try{
         const {userContent}= req.body;
-        if(!content){
+        if(!userContent){
             return res.status(400).json({message:"Don't have much info to generate"})
         }
         const response=await AI.chat.completions.create({
