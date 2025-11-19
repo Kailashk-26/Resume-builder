@@ -10,6 +10,7 @@ const DevLogin = () => {
   const handleSubmit = (e) => {
     e.preventDefault()
     // Handle login logic here
+    // Didn't created any backend for this
   }
 
   const handleChange = (e) => {
