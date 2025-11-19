@@ -29,7 +29,7 @@ export const enhanceProfSum= async(req,res)=>{
 export const enhanceJobDesc= async(req,res)=>{
     try{
         const {userContent}= req.body;
-        if(!content){
+        if(!userContent){
             return res.status(400).json({message:"Don't have much info to generate"})
         }
         const response=await AI.chat.completions.create({
@@ -42,6 +42,7 @@ export const enhanceJobDesc= async(req,res)=>{
                 },
             ],
         });
+        
         const enhanceContent=response.choices[0].message.content;
         return res.status(200).json({enhanceContent})
     }catch(err){

@@ -1,6 +1,9 @@
 import { Briefcase, Plus, Sparkles, Trash2 } from 'lucide-react'
 import React from 'react'
+import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { useSelector } from 'react-redux';
+import api from '../configs/api';
 
 const Experience = ({data,onChange}) => {
     const addExp=()=>{
@@ -23,8 +26,24 @@ const Experience = ({data,onChange}) => {
         updatedExp[index]={...updatedExp[index],[field]:value}
         onChange(updatedExp)
     }
-    const aiEnhance=async()=>{
-        
+    
+    const {token}=useSelector(state=>state.auth)
+    const [isGenerating,setIsGenerating]=useState(false)
+    const aiEnhance=async(i)=>{
+        setIsGenerating(true)
+        const experience=data[i];
+        const prompt=`enhance my job description "${experience.description}" for the  ${experience.position} position at this ${experience.company} company`
+        try{
+            const {data}=await api.post('/api/ai/enhance-job-desc',{userContent:prompt},{headers:{Authorization:token}})
+            updateExp(i,"description",data.enhanceContent)
+            
+            // setResumeData(prev=>({...prev,professional_summary:response.data.enhanceContent}))
+        }catch(err){
+            toast.error(err?.response?.data?.message||err.message)
+        }
+        finally{
+            setIsGenerating(false)
+        }
     }
   return (
     <div className='space-y-6'>
@@ -64,7 +83,7 @@ const Experience = ({data,onChange}) => {
                         <div className='space-y-2'>
                             <div className='flex items-center justify-between'>
                                 <label className='text-sm font-medium text-gray-700'>Job description</label>
-                                <button onClick={()=>toast.promise(aiEnhance,{loading:'AI Enhancing..'})} className='px-2 py-2 bg-purple-200 text-purple-700 rounded hover:bg-purple-200 transition-colors disabled:opacity-50'>
+                                <button disabled={isGenerating|| !experience.position || !experience.company} onClick={()=>aiEnhance(index)} className='px-2 py-2 bg-purple-200 text-purple-700 rounded hover:bg-purple-200 transition-colors disabled:opacity-50'>
                                 <Sparkles className='w-3 h-3'/>
                                 </button>
                             </div>
